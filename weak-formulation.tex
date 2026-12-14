@@ -1,6 +1,6 @@
 % Handouts
 %
-% Tema 3. Sistemes Lineals. Mètodes Iteratius 
+% Tema 3. Sistemes Lineals. Mètodes Iteratius
 %
 
 \documentclass[slidetop,compress,10pt]{beamer}
@@ -11,8 +11,8 @@
 \setbeamertemplate{itemize item}[triangle]
 \setbeamertemplate{itemize subitem}[circle]
 \setbeamertemplate{frametitle continuation}{%
-\usebeamerfont{frametitle}
-(\insertcontinuationcountroman)
+    \usebeamerfont{frametitle}
+    (\insertcontinuationcountroman)
 }
 
 %\apptocmd{\frame}{}{\justifying}{} % Allow optional arguments after frame.
@@ -49,16 +49,16 @@
 \usepackage[round]{natbib}
 
 \hypersetup{
-  pdfauthor   = {J.R. Pacha},
-  pdftitle    = {FEM: Weak formulation},
-  pdfsubject  = {FEM},
-  pdfpagemode = {FullScreen},
-  pdfstartview = {},
-  colorlinks  = {true},
-%  bookmarks   = {true},
-%  pagebackref = {true},
-  bookmarksnumbered = {true},
-  hyperindex  = {true}
+    pdfauthor   = {J.R. Pacha},
+    pdftitle    = {FEM: Weak formulation},
+    pdfsubject  = {FEM},
+    pdfpagemode = {FullScreen},
+    pdfstartview = {},
+    colorlinks  = {true},
+    %  bookmarks   = {true},
+    %  pagebackref = {true},
+    bookmarksnumbered = {true},
+    hyperindex  = {true}
 }
 % \pdfadjustspacing=1
 
@@ -79,8 +79,8 @@
 \newtheorem{ex}{Example}
 %\numberwithin{equation}{section}
 \newtheorem{exc}{Exercise}
-\newtheorem{demo}{Proof} 
-\newtheorem*{demo*}{Proof} 
+\newtheorem{demo}{Proof}
+\newtheorem*{demo*}{Proof}
 
 % Algorismes -----------------------------------------------------
 \usepackage[noline,plain]{algorithm2e}
@@ -148,14 +148,14 @@
 \setbeamertemplate{enumerate label}{\roman{enumi})}
 \setbeamerfont{caption}{size=\scriptsize}
 
-\newdimen\oldparindent    
+\newdimen\oldparindent
 \oldparindent=\parindent  %Keep the original parindent
 
 \title[]%
 {{\Large Mètodes Numèrics (240032)} \\
- \large Plane elasticity. Weak Formulation}
+\large Plane elasticity. Weak Formulation}
 
-\date{\today}
+\date{December 10, 2025}
 
 %%----------------------------------------------------------------------------
 \begin{document}
@@ -164,183 +164,196 @@
 
 %%----------------------------------------------------------------------------
 \begin{frame}[t,allowframebreaks]{Model equation for plane elasticity}%
-  %\begin{defn}[
+%\begin{defn}[
 
-   \citep[In][chap.~11]{Reddy2006}
-    for the plane elasticity problems, the the normal stress in the $x$
-    direction, $\sigma_{xx} = \sigma_{xx}(x,y)$, the normal stress in the
-    $y$ direction, $\sigma_{yy} = \sigma_{yy}(x,y)$, and the shear stress,
-    $\sigma_{xy} = \sigma_{xy}(x,y)$, satisfy the BVP given by the two
-    coupled system of PDE,
+\citep[In][chap.~11]{Reddy2006}
+for the plane elasticity problems, the the normal stress in the $x$
+direction, $\sigma_{xx} = \sigma_{xx}(x,y)$, the normal stress in the
+$y$ direction, $\sigma_{yy} = \sigma_{yy}(x,y)$, and the shear stress,
+$\sigma_{xy} = \sigma_{xy}(x,y)$, satisfy the BVP given by the two
+coupled system of PDE,
 
-    \begin{equation}
-      \left.
-      \begin{aligned}
-         \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial
-         \sigma_{xy}}{\partial y} + f_{x}(x,y) &= 0\\
-         \frac{\partial \sigma_{xy}}{\partial x} + \frac{\partial
-        \sigma_{yy}}{\partial y} + f_{y}(x,y) &= 0
-      \end{aligned}
-      \right\}\quad\text{on $\Omega\subset \R^{2}$,}
-      \label{eq:BVP-EDP}
-    \end{equation}
+\begin{equation}
+\left.
+\begin{aligned}
+    \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial
+    \sigma_{xy}}{\partial y} + f_{x}(x,y) &= 0\\
+    \frac{\partial \sigma_{xy}}{\partial x} + \frac{\partial
+    \sigma_{yy}}{\partial y} + f_{y}(x,y) &= 0
+\end{aligned}
+\right\}\quad\text{on $\Omega\subset \R^{2}$,}
+\label{eq:BVP-EDP}
+\end{equation}
 
-    the \emph{natural} B.C. 
-    \begin{equation}
-      \left.
-      \begin{aligned}
-        t_{x}\equiv \sigma_{xx} n_{x} + \sigma_{xy} n_{y} = \hat{t}_{x}\\
-        t_{y}\equiv \sigma_{xy} n_{x} + \sigma_{yy} n_{y} = \hat{t}_{y}
-      \end{aligned}
-      \right\}\quad \text{on $\Gamma_{\sigma}$,}
-     \label{eq:BVP-NBC}
-    \end{equation}
+the \emph{natural} B.C.
+\begin{equation}
+\left.
+\begin{aligned}
+t_{x}\equiv \sigma_{xx} n_{x} + \sigma_{xy} n_{y} = \hat{t}_{x}\\
+t_{y}\equiv \sigma_{xy} n_{x} + \sigma_{yy} n_{y} = \hat{t}_{y}
+\end{aligned}
+\right\}\quad \text{on $\Gamma_{\sigma}$,}
+\label{eq:BVP-NBC}
+\end{equation}
 
-  and the \emph{essential} B.C.
+and the \emph{essential} B.C.
 
-  \begin{equation}
-    u = \hat{u},\quad v = \hat{v}\quad\text{on $\Gamma_{u}$}
-    \label{eq:BVP-EBC}
-  \end{equation}
+\begin{equation}
+u = \hat{u},\quad v = \hat{v}\quad\text{on $\Gamma_{u}$}
+\label{eq:BVP-EBC}
+\end{equation}
 
-  where
+where
 
-  \begin{description}
+\begin{description}
 
-    \item[$f_{x}$, $f_{y}$] are the components of the body force vector
-      (per unit volume) along the $x$ and the $y$ direction respectively.
+\item[$f_{x}$, $f_{y}$] are the components of the body force vector
+(per unit volume) along the $x$ and the $y$ direction respectively.
 
-    \item[$n_{x}$, $n_{y}$] denote the components (or the direction
-      cosines) of the unit normal vector on the boundary of $\Gamma$.
+\item[$n_{x}$, $n_{y}$] denote the components (or the direction
+cosines) of the unit normal vector on the boundary of $\Gamma$.
 
-    \item[$\Gamma_{\sigma}$, $\Gamma_{u}$] are two disjoint pieces of
-      $\Gamma$.
+\item[$\Gamma_{\sigma}$, $\Gamma_{u}$] are two disjoint pieces of
+$\Gamma$.
 
-    \item[$\hat{t}_{x}$, $\hat{t}_{y}$] denote the components of the
-      specified traction vector.
+\item[$\hat{t}_{x}$, $\hat{t}_{y}$] denote the components of the
+specified traction vector.
 
-    \item[$\hat{u}$, $\hat{v}$] are the components of the specified
-      displacement vector.
+\item[$\hat{u}$, $\hat{v}$] are the components of the specified
+displacement vector.
 
-  \end{description}
+\end{description}
 
-  Only one element of each pair, $(u, t_{x})$ and $(v, t_{y})$, may be
-  specified at a boundary point.
+Only one element of each pair, $(u, t_{x})$ and $(v, t_{y})$, may be
+specified at a boundary point.
 
 \end{frame}
 
 %%----------------------------------------------------------------------------
 \begin{frame}[t]{Relations Strain-displacement}\justifying
 
-   On the one hand the components of the strain tensor 
-   \begin{displaymath}
-     \epsilon_{xx} = \epsilon_{xx}(x,y),\quad
-     \epsilon_{xy} = \epsilon_{xy}(x,y),\quad
-     \epsilon_{yy} = \epsilon_{yy}(x,y),
-   \end{displaymath}
+On the one hand the components of the strain tensor
+\begin{displaymath}
+\epsilon_{xx} = \epsilon_{xx}(x,y),\quad
+\epsilon_{xy} = \epsilon_{xy}(x,y),\quad
+\epsilon_{yy} = \epsilon_{yy}(x,y),
+\end{displaymath}
 
-   are given by the components of the displacement field $u = u(x,y)$,
-   $v = v(x,y)$ through the relations 
+are given by the components of the displacement field $u = u(x,y)$,
+$v = v(x,y)$ through the relations
 
-   \begin{displaymath}
-     \epsilon_{xx} = \frac{\partial u}{\partial x},\quad
-     2\epsilon_{xy} = \frac{\partial u}{\partial y} + \frac{\partial
-     v}{\partial x},\quad
-     \epsilon_{yy} = \frac{\partial v}{\partial y},
-   \end{displaymath}
+\begin{displaymath}
+\epsilon_{xx} = \frac{\partial u}{\partial x},\quad
+2\epsilon_{xy} = \frac{\partial u}{\partial y} + \frac{\partial
+v}{\partial x},\quad
+\epsilon_{yy} = \frac{\partial v}{\partial y},
+\end{displaymath}
 
-   or, in vector form,
+or, in vector form,
 
-   \begin{equation}
-     %\renewcommand{\arraystretch}{1.5}
-     \mathbf{\epsilon} \equiv 
-     \begin{pmatrix}
-       \epsilon_{xx}\\
-       \epsilon_{yy}\\
-       2\epsilon_{xy}
-     \end{pmatrix} = 
-     \begin{pmatrix}
-       \frac{\partial u}{\partial{x}}\\[4pt]
-       \frac{\partial v}{\partial{y}}\\[4pt]
-       \frac{\partial u}{\partial y} + \frac{\partial v}{\partial x}
-     \end{pmatrix}
-   \end{equation}
+\begin{equation}
+%\renewcommand{\arraystretch}{1.5}
+\mathbf{\epsilon} \equiv
+\begin{pmatrix}
+\epsilon_{xx}\\
+\epsilon_{yy}\\
+2\epsilon_{xy}
+\end{pmatrix} =
+\begin{pmatrix}
+\frac{\partial u}{\partial{x}}\\[4pt]
+\frac{\partial v}{\partial{y}}\\[4pt]
+\frac{\partial u}{\partial y} + \frac{\partial v}{\partial x}
+\end{pmatrix}
+\end{equation}
 
 \end{frame}
 
 %%----------------------------------------------------------------------------
-\begin{frame}[t]{Stress-Strain equation}\justifying
-  On the other hand, the stress tensor, $\mathbf{\sigma}$, is related by the
-  strain tensor, $\mathbf{\epsilon}$, through the Stress-Strain equation
-  \begin{equation}
-    \begin{pmatrix}
-      \sigma_{xx}\\
-      \sigma_{yy}\\
-      \sigma_{xy} 
-    \end{pmatrix} =
-    \begin{pmatrix}
-      c_{11} & c_{12} & 0\\
-      c_{12} & c_{22} & 0\\
-      0 & 0 & c_{33}
-    \end{pmatrix}
-    \begin{pmatrix}
-      \epsilon_{xx}\\
-      \epsilon_{yy}\\
-      2\epsilon_{xy}
-    \end{pmatrix}\label{eq:stress-strain}
-  \end{equation}
-  or, in matrix form
-  \begin{equation}
-    \mathbf{\sigma} =  C \mathbf{\epsilon},
-    \label{eq:stress-strain-vec}
-  \end{equation}
-  with
-  \begin{equation}
-    \mathbf{\sigma} = \begin{pmatrix}
-      \sigma_{xx}\\
-      \sigma_{yy}\\
-      \sigma_{xy}
-    \end{pmatrix},\qquad
-    C =  \begin{pmatrix}
-      c_{11} & c_{12} & 0\\
-      c_{12} & c_{22} & 0\\
-      0 & 0 & c_{33}
-    \end{pmatrix},\qquad
-    \mathbf{\epsilon} = \begin{pmatrix}
-      \epsilon_{xx}\\
-      \epsilon_{yy}\\
-      2\epsilon_{xy}
-    \end{pmatrix}.
-    \label{eq:sigma-c-epsilon}
-  \end{equation}
+\begin{frame}[allowframebreaks]{Stress-Strain equation}\justifying
+On the other hand, the stress tensor, $\mathbf{\sigma}$, is related by the
+strain tensor, $\mathbf{\epsilon}$, through the Stress-Strain equation
+\begin{equation}
+\begin{pmatrix}
+\sigma_{xx}\\
+\sigma_{yy}\\
+\sigma_{xy}
+\end{pmatrix} =
+\begin{pmatrix}
+c_{11} & c_{12} & 0\\
+c_{12} & c_{22} & 0\\
+0 & 0 & c_{33}
+\end{pmatrix}
+\begin{pmatrix}
+\epsilon_{xx}\\
+\epsilon_{yy}\\
+2\epsilon_{xy}
+\end{pmatrix}\label{eq:stress-strain}
+\end{equation}
+or, in matrix form
+\begin{equation}
+\mathbf{\sigma} =  C \mathbf{\epsilon},
+\label{eq:stress-strain-vec}
+\end{equation}
+with
+\begin{equation}
+\mathbf{\sigma} =
+\begin{pmatrix}
+\sigma_{xx}\\
+\sigma_{yy}\\
+\sigma_{xy}
+\end{pmatrix},\qquad
+C =
+\begin{pmatrix}
+c_{11} & c_{12} & 0\\
+c_{12} & c_{22} & 0\\
+0 & 0 & c_{33}
+\end{pmatrix},\qquad
+\mathbf{\epsilon} =
+\begin{pmatrix}
+\epsilon_{xx}\\
+\epsilon_{yy}\\
+2\epsilon_{xy}
+\end{pmatrix}.
+\label{eq:sigma-c-epsilon}
+\end{equation}
 %  The components of the matrix $C$ are given by the formulas
-  \begin{block}{For stress problems}
-    Formulas for $c_{ij}$ for stress problems
-  \end{block}
-  \begin{block}{For strain problems}
-    Formulas fot $c_{ij}$ for strain problems
-  \end{block}
+\begin{block}{Plane stress problems}
+The thick of the piece in the $z$ direction is much smaller than its
+dimensions in the $(x,y)$ plane. No stress in the $z$-direction, but
+there is displacement in the $z$-direction. More precisely:
+\begin{align*}
+\varepsilon_{z} &= - \frac{\nu}{E}\left(\sigma_{x} + \sigma_{y}\right),\\
+\sigma_{z} &= 0,
+\end{align*}
+where $\nu$, $E$ are the Poisson ratio and the Young modulus of the
+material (see the formulas below). For this case, the coefficients
+$c_{i,j}$, $i, j = 1,2$, and $c_{33}$ of matrix $C$ in
+formulas~\eqref{eq:sigma-c-epsilon} are givem by,
+%Formulas for $c_{ij}$ for stress problems
+\end{block}
 
+\begin{block}{For strain problems}
+Formulas fot $c_{ij}$ for strain problems
+\end{block}
 
-  % Put here the content of the 2nd slide
+% Put here the content of the 2nd slide
 
 \end{frame}
-
 
 %%----------------------------------------------------------------------------
 \begin{frame}[t]{}\justifying
-  % Put here the content of the 2nd slide
+% Put here the content of the 2nd slide
 
 \end{frame}
 
 %%----------------------------------------------------------------------------
 \begin{frame}[t]\justifying
-  % Put here the content of the 3rd slide
+% Put here the content of the 3rd slide
 \end{frame}
 
 %%-----------------------------------------------------------------------------
 \begin{frame}[t]\justifying
-  % Put here the content of the 4th slide
+% Put here the content of the 4th slide
 
 \end{frame}
 
@@ -355,21 +368,21 @@
 \centering
 \scalebox{.8}{%
 \begin{algorithm}[H]
-  \captionof{algocf}{An algorithm with caption}\label{alg:two}
+\captionof{algocf}{An algorithm with caption}\label{alg:two}
 \KwData{$n \geq 0$}
 \KwResult{$y = x^n$}
 $y \gets 1$\;
 $X \gets x$\;
 $N \gets n$\;
 \While{$N \neq 0$}{
-  \eIf{$N$ is even}{
+\eIf{$N$ is even}{
     $X \gets X \times X$\;
     $N \gets \frac{N}{2} $ \Comment*[r]{This is a comment}
-  }{\If{$N$ is odd}{
-      $y \gets y \times X$\;
-      $N \gets N - 1$\;
+}{\If{$N$ is odd}{
+        $y \gets y \times X$\;
+        $N \gets N - 1$\;
     }
-  }
+}
 }
 \end{algorithm}
 }
@@ -378,7 +391,7 @@ $N \gets n$\;
 %%----------------------------------------------------------------------------
 \begin{frame}[allowframebreaks,t]%\justifying
 
-  \frametitle{References}
+\frametitle{References}
 %\bibliographystyle{alpha}
 
 \bibliographystyle{plainnat}
