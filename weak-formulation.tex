@@ -211,7 +211,8 @@ where
 (per unit volume) along the $x$ and the $y$ direction respectively.
 
 \item[$n_{x}$, $n_{y}$] denote the components (or the direction
-cosines) of the unit normal vector on the boundary of $\Gamma$.
+cosines) of the unit normal vector on the boundary $\Gamma$ of $\Omega$,
+i.e., $\Gamma = \partial\Omega$.
 
 \item[$\Gamma_{\sigma}$, $\Gamma_{u}$] are two disjoint pieces of
 $\Gamma$.
@@ -252,7 +253,7 @@ v}{\partial x},\quad
 or, in vector form,
 
 \begin{equation}
-%\renewcommand{\arraystretch}{1.5}
+\renewcommand{\arraystretch}{1.7}
 \mathbf{\epsilon} \equiv
 \begin{pmatrix}
 \epsilon_{xx}\\
@@ -260,16 +261,16 @@ or, in vector form,
 2\epsilon_{xy}
 \end{pmatrix} =
 \begin{pmatrix}
-\frac{\partial u}{\partial{x}}\\[4pt]
-\frac{\partial v}{\partial{y}}\\[4pt]
-\frac{\partial u}{\partial y} + \frac{\partial v}{\partial x}
+\dfrac{\partial u}{\partial{x}}\\[4pt]
+\dfrac{\partial v}{\partial{y}}\\[4pt]
+\dfrac{\partial u}{\partial y} + \dfrac{\partial v}{\partial x}
 \end{pmatrix}
 \end{equation}
 
 \end{frame}
 
 %%----------------------------------------------------------------------------
-\begin{frame}[allowframebreaks]{Stress-Strain equation}\justifying
+\begin{frame}[t,allowframebreaks]{Stress-Strain equation}\justifying
 On the other hand, the stress tensor, $\mathbf{\sigma}$, is related by the
 strain tensor, $\mathbf{\epsilon}$, through the Stress-Strain equation
 \begin{equation}
@@ -317,23 +318,44 @@ c_{12} & c_{22} & 0\\
 \label{eq:sigma-c-epsilon}
 \end{equation}
 %  The components of the matrix $C$ are given by the formulas
-\begin{block}{Plane stress problems}
+\begin{block}{Plane stress problems (width $t_{h}$)}\justifying
 The thick of the piece in the $z$ direction is much smaller than its
-dimensions in the $(x,y)$ plane. No stress in the $z$-direction, but
-there is displacement in the $z$-direction. More precisely:
+dimensions in the $(x,y)$-plane. No stress in the $z$-direction, but
+there is strain in the $z$-direction. More precisely:
 \begin{align*}
 \varepsilon_{z} &= - \frac{\nu}{E}\left(\sigma_{x} + \sigma_{y}\right),\\
 \sigma_{z} &= 0,
 \end{align*}
 where $\nu$, $E$ are the Poisson ratio and the Young modulus of the
 material (see the formulas below). For this case, the coefficients
-$c_{i,j}$, $i, j = 1,2$, and $c_{33}$ of matrix $C$ in
-formulas~\eqref{eq:sigma-c-epsilon} are givem by,
+$c_{ij}$, $i, j = 1,2$, and $c_{33}$ of matrix $C$ in
+formulas~\eqref{eq:sigma-c-epsilon} are given by
 %Formulas for $c_{ij}$ for stress problems
+\begin{align*}
+c_{11} = c_{22} &= \frac{E}{1 - \nu^{2}},
+& c_{12} = c_{21} &= \nu c_{11}, &
+c_{33} = G &= \frac{E}{2\left( 1 + \nu\right)}.
+\end{align*}
 \end{block}
 
-\begin{block}{For strain problems}
-Formulas fot $c_{ij}$ for strain problems
+\begin{block}{For strain problems (width $t_{h}  = 1$)}\justifying
+The dimension of the pice along $z$ axis is much larger than its dimensions
+in the $(x,y)$-plane. No strain in the $z$ directiion, but there is stress
+in the $z$ direction. More precisely:
+\begin{align*}
+\varepsilon_{z} &= 0,\\
+\sigma_{z} &= \nu \left( \sigma_{x} + \sigma_{y} \right).
+\end{align*}
+For this case, the coefficients
+$c_{ij}$, $i, j = 1,2$, and $c_{33}$ of matrix $C$ in
+formulas~\eqref{eq:sigma-c-epsilon} are given by,
+%Formulas fot $c_{ij}$ for strain problems
+\begin{align*}
+c_{11} = c_{22} &= \frac{E\left( 1 - \nu )}{\left( 1 + \nu \right)
+\left( 1 - 2\nu\right) }, &
+c_{12} = c_{21} &= \frac{ \nu }{ 1 - \nu } c_{11}, &
+c_{33} &= \frac{E}{ 2\left( 1 + \nu \right) }.
+\end{align*}
 \end{block}
 
 % Put here the content of the 2nd slide
