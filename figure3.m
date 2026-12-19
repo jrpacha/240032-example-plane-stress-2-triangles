@@ -1,42 +1,27 @@
 clearvars
 close all
 
-clearvars
-close all
+square = [0, 0;
+    120, 0;
+    120, 160;
+    0, 160;
+    0, 0];
 
-ndiv = 15;
-t = 20;
-scale=0.5;
-signe=1;
-
-delta = -0.4;
-
-triangle = [0, 0;  ...
-            10, 0; ...
-            5, 10; ...
-            0, 0];
-
-edgeLength = norm(triangle(1,:)-triangle(2,:));
-ndivEdgeFixed = 68;
-h = 1/ndivEdgeFixed;
-
-plot(triangle(:,1),triangle(:,2),'-','LineWidth',2,'Color','black')
-hold on 
-
+plot(square(:,1),square(:,2),'-','LineWidth',2,'Color','black')
+xlim([-1,125]);
+ylim([-10,170]);
 axis equal
 axis off
+hold on
 
-for i=0:h:1
-    p = (1-i)*triangle(1,:)+i*triangle(2,:);
-    line = [p; p+delta];
-    plot(line(:,1),line(:,2),'-k')
-end
+text(-1,-10,'$1$','FontSize',30,'Interpreter','latex')
+text(119,-10,'$2$','FontSize',30,'Interpreter','latex')
+text(119,169,'$3$','FontSize',30,'Interpreter','latex')
+text(-1,169,'$4$','FontSize',30,'Interpreter','latex')
 
-plotEdgeConstantBC(triangle(2,:),triangle(3,:),t,ndiv,scale,signe,...
-    'Color','black','LineWidth',1.5)
-text(0.5,0.4,'$1$','FontSize',14,'Interpreter','latex','Color','red')
-text(9.2,0.4,'$2$','FontSize',14,'Interpreter','latex','Color','red')
-text(4.85,9.0,'$3$','FontSize',14,'Interpreter','latex','Color','red')
-text(9.0,6.0,'$\tau_{0}$','FontSize',18,'Interpreter','latex',...
-    'Color','black')
+text(54,80,'$\Omega$','FontSize',55,'Interpreter','latex')
+text(40,-25,'Figure $2$','Fontsize',30,'Interpreter','latex')
 
+hold off
+
+saveas(gcf,'figure3.png')

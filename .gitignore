@@ -230,3 +230,5 @@ TSWLatexianTemp*
 
 # No Excel files!
 *.xlsx
+
+.DS_Store
