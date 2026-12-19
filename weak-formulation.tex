@@ -338,6 +338,8 @@ c_{33} = G &= \frac{E}{2\left( 1 + \nu\right)}.
 \end{align*}
 \end{block}
 
+%%----------------------------------------------------------------------------
+
 \begin{block}{For strain problems (width $t_{h}  = 1$)}\justifying
 The dimension of the pice along $z$ axis is much larger than its dimensions
 in the $(x,y)$-plane. No strain in the $z$ directiion, but there is stress
@@ -351,23 +353,30 @@ $c_{ij}$, $i, j = 1,2$, and $c_{33}$ of matrix $C$ in
 formulas~\eqref{eq:sigma-c-epsilon} are given by,
 %Formulas fot $c_{ij}$ for strain problems
 \begin{align*}
-c_{11} = c_{22} &= \frac{E\left( 1 - \nu )}{\left( 1 + \nu \right)
+c_{11} = c_{22} &= \frac{E\left( 1 - \nu \right)}{\left( 1 + \nu \right)
 \left( 1 - 2\nu\right) }, &
 c_{12} = c_{21} &= \frac{ \nu }{ 1 - \nu } c_{11}, &
 c_{33} &= \frac{E}{ 2\left( 1 + \nu \right) }.
 \end{align*}
 \end{block}
 
-% Put here the content of the 2nd slide
-
 \end{frame}
 
 %%----------------------------------------------------------------------------
-\begin{frame}[t]{}\justifying
+\begin{frame}[t, allowframebreaks]\justifying
 % Put here the content of the 2nd slide
-
+\frametitle{Weak formulation}
+Consider the equations~\eqref{eq:BVP-EDP} on an element $\Omega^{e}$
+\begin{align*}
+\iint_{\Omega^{e}}\left[\omega_{1}
+\begin{pmatrix}
+\dfrac{\partial\sigma_{xx}}{\partial x}\\
+\dfrac{\partial\sigma_{xy}}{\partial y}\\
+\end{pmatrix}\right]\rmd x \rmd y &= a\\
+\iint_{\Omega^{e}} &= b
+\end{align*}
 \end{frame}
-
+%
 %%----------------------------------------------------------------------------
 \begin{frame}[t]\justifying
 % Put here the content of the 3rd slide
@@ -411,8 +420,7 @@ $N \gets n$\;
 \end{frame}
 
 %%----------------------------------------------------------------------------
-\begin{frame}[allowframebreaks,t]%\justifying
-
+\begin{frame}
 \frametitle{References}
 %\bibliographystyle{alpha}
 
