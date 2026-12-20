@@ -7,7 +7,7 @@
 %[text] ### **Solution**
 %[text] If we place the origin of coordinates at (global) node $1$, and the horizontal and vertical axes on the edges joining the global nodes $1$ and $2$, and $1$ and $4$, respectively, the matrix with the position of the nodes is 
 %[text]  $\\texttt{nodes} = \\left(\\begin{array}{rr} 0 & 0\\\\ 120 & 0 \\\\ 120 & 160 \\\\ 0 & 160\\end{array}\\right)$ 
-%[text]     and, according to the mesh shown in Figure 2, the connectivity matrix is 
+%[text] and, according to the mesh shown in Figure 2, the connectivity matrix is 
 %[text]  $\\texttt{elem} = \\left(\\begin{array}{ccc} 1 & 2 & 3 \\\\ 3 & 4 & 1\\end{array}\\right)$. 
 clearvars
 close all
@@ -177,7 +177,7 @@ writetable(stressElemTable,excelFileStressElements);
 stressElemTable=table(stressElemTable,'VariableNames',...
     {'Triangular mesh: stress at elements'});   
 disp(stressElemTable) %[output:575343f6]
-%[text] Components if the stress tensor: $\\sigma\_{x}$, $\\sigma\_{y}$, and $\\tau\_{xy}$ at nodes
+%[text] Components of the stress tensor: $\\sigma\_{x}$, $\\sigma\_{y}$, and $\\tau\_{xy}$ at nodes
 %Stress and VM stress for the nodes (adapted to triangles form the code in 
 %computeQuadStrainStressVM.m, available at professor Antonio Susin's Numerical 
 %Factory)
@@ -243,7 +243,7 @@ Km = K(freeNods, freeNods);
 %Solve the reduced system
 um = Km\Qm;
 U(freeNods,1)= um;
-
+%[text] Table with the displacements at the nodes:
 %Quadrilateral mesh
 %Table with the displacements at nodes
 displTable=table(int64(1:numNodes)',nodes(:,1),nodes(:,2),...
@@ -252,13 +252,14 @@ displTable=table(int64(1:numNodes)',nodes(:,1),nodes(:,2),...
 displTable=table(displTable,'VariableNames',...
     {'Quadrilateral mesh: displacement at nodes'});
 disp(displTable); %[output:648e3a8e]
+%[text] Plot the displacements at nodes:
 scale=1.0e2;
 plotPlaneNodElemDespl(nodes, elem, U, scale); %[output:640e1232]
+%[text] Contour plot for the $x$-displacements:
 %Contour plot for the x-displacements
 UX = U(1:2:end);
 colorScale = 'jet';
 title = 'x-displacements (quad)';
-%[text] 
 plotContourSolution(nodes,elem,UX,title,colorScale); %[output:21d94134]
 [sigmaNodQuad,vonMisesNodQuad]=computeQuadStrainStressVM(nodes, elem, U, C);
 %Quadrilateral mesh
@@ -274,7 +275,7 @@ stressNodesTable=table(int64(1:numNodes)',...
 stressNodesTable=table(stressNodesTable,'VariableNames',{'Quadrilateral mesh: stress at the nodes'});
 %Show the displacements table
 disp(stressNodesTable) %[output:60e76682]
-%Table with the displacemements for the for the triangular and for the
+%Table with the displacements for the for the triangular and for the
 %quadrilateral mesh
 displTable=table(int64(1:numNodes)',...
     nodes(:,1),nodes(:,2),...
