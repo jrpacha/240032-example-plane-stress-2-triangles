@@ -1,8 +1,25 @@
 ## Example: Plane Stress for 2 triangles
 
-### Files
-1. planeStrees2Tring.m
-1. stiffMatrixElastTriang.m. Warning: for the _full, official_ version see [practice 4.1](https://numfactory.upc.edu/numfactory/subjects/FEM/Elasticity/practices/P4.1/html/P4_1_PlaneElasticityTriang_en.html)
-   at professor Toni Susin's [Numerical Factory](https://numfactory.upc.edu). 
+1. Files:
+   - planeStress2Triang.m
+   - planeStress2TriangLiveScript.m
+   - planeStress1QuadLiveScript.m
+1. The following files are taken from professor Antonio Susin website [Numerical Factory](https://numfactory.upc.edu/numfactory/subjects/?subject=FEM&version=etseib&lang=en&section=4&subsection=T),
+   and provide all the the aux. functions that we use in this repo: 
+   - stiffMatrixElastTriang.m.
+   - elemContainNod.m
+   - computeQuadStrainStressVM.m
+   - compKijIntegQuad.m
+   - gaussValues2DQuad.m
+   - gaussValues1D.m
+   - planeElastTriangStiffMatrix.m
+   - planeElastQuadStiffMatrix.m
+   - internalConstantForcesQuad.m
+   - applyLoadsQuad.m
+   - plotElements.m
+   - plotElementsOld.m
+   - plotContourSolution.m
+   - plotEdgeConstantBC.m
+   - plotPlaneNodElemDespl.m
 
 

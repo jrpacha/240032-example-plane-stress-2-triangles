@@ -17,7 +17,7 @@ syms x y real
 
 a = 120; b = 160; ab = a * b; 
 th =0.036;     %mm (thickness)
-tau0 = 1000.0; %N/mm (strees at right edge of the rectangle)
+tau0 = 1000.0; %N/mm (stress at right edge of the rectangle)
 E = 3.0e7;     %N/mm^2 
 nu = 0.25;
 

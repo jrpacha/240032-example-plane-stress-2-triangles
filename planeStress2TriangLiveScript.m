@@ -212,7 +212,7 @@ stressNodesTable=table(stressNodesTable,'VariableNames',{'Triangular mesh: stres
 disp(stressNodesTable) %[output:88f9cd24]
 %[text] ## 
 %[text] ## Appendix. Computation using a quadrilateral mesh
-%[text] Now we consider the same BVP, but now apply the FEM using the mesh with just 1 quadrilater defined by the nodes $v\_{1}= (0,0)$, $v\_{2} = (120,0)$, $v\_{3} = (120, 160)$, $v\_{4} = (0,160)$.
+%[text] Now we consider the same BVP, but now apply the FEM using the mesh with just 1 quadrilateral defined by the nodes $v\_{1}= (0,0)$, $v\_{2} = (120,0)$, $v\_{3} = (120, 160)$, $v\_{4} = (0,160)$.
 % Quadrilateral
 clear elem;
 elem = [1,2,3,4];
