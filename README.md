@@ -4,8 +4,8 @@
    - planeStress2Triang.m
    - planeStress2TriangLiveScript.m
    - planeStress1QuadLiveScript.m
-1. The following files are taken from professor Antonio Susin website [Numerical Factory](https://numfactory.upc.edu/numfactory/subjects/?subject=FEM&version=etseib&lang=en&section=4&subsection=T),
-   and provide all the the aux. functions that we use in this repo: 
+1. The following files are taken from professor Antonio Susín website [Numerical Factory](https://numfactory.upc.edu/numfactory/subjects/?subject=FEM&version=etseib&lang=en&section=4&subsection=T),
+   and provide all the the aux. functions that we use in this repo:
    - stiffMatrixElastTriang.m.
    - elemContainNod.m
    - computeQuadStrainStressVM.m
@@ -21,5 +21,3 @@
    - plotContourSolution.m
    - plotEdgeConstantBC.m
    - plotPlaneNodElemDespl.m
-
-
